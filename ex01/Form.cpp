@@ -1,0 +1,84 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Form.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/13 16:34:08 by pedde-so          #+#    #+#             */
+/*   Updated: 2026/06/13 16:34:09 by pedde-so         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "Form.hpp"
+#include "Bureaucrat.hpp"
+
+Form::Form(): _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
+{
+}
+
+Form::~Form()
+{
+}
+
+Form::Form(const Form& other)
+    : _name(other.getName()),
+      _isSigned(other.getIsSigned()),
+      _gradeRequiredToSign(other.getGradeRequiredToSign()),
+      _gradeRequiredToExecute(other.getGradeRequiredToExecute())
+{
+}
+
+Form& Form::operator=(const Form& other)
+{
+    if (this != &other)
+        _isSigned = other.getIsSigned();
+    return *this;
+}
+
+Form::Form(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute): _name(name), _isSigned(false), _gradeRequiredToSign(gradeRequiredToSign), _gradeRequiredToExecute(gradeRequiredToExecute)
+{
+	if ((_gradeRequiredToSign < 1) || (_gradeRequiredToExecute < 1))
+		throw Bureaucrat::GradeTooHighException();
+	if ((_gradeRequiredToSign > 150) || (_gradeRequiredToExecute > 150))
+		throw Bureaucrat::GradeTooLowException();
+}
+
+std::string Form::getName() const
+{
+	return _name;
+}
+
+bool Form::getIsSigned() const
+{
+	return _isSigned;
+}
+
+int Form::getGradeRequiredToSign() const
+{
+	return _gradeRequiredToSign;
+}
+
+int Form::getGradeRequiredToExecute() const
+{
+	return _gradeRequiredToExecute;
+}
+
+void Form::beSigned(Bureaucrat b)
+{
+	if (_gradeRequiredToExecute < b.getGrade())
+		throw Bureaucrat::GradeTooLowException();
+	_isSigned = true;
+}
+
+std::ostream& operator<<(std::ostream& stream, const Form& f)
+{
+    stream << f.getName();
+    if (f.getIsSigned())
+	    stream << " is signed. ";
+    else
+	    stream << " is not signed. To sign it, you need " << (f).getGradeRequiredToSign() << " or higher grade. ";
+
+    stream << "To execute, you need " << (f).getGradeRequiredToExecute() << " or higher grade.";
+    return stream;
+}

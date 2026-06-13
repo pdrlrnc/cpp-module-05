@@ -15,6 +15,7 @@
 
 #include <string>
 #include <exception>
+#include <iostream>
 
 class Bureaucrat
 {
@@ -44,5 +45,6 @@ class Bureaucrat
 		int _grade;
 
 };
+std::ostream& operator<<(std::ostream& os, const Bureaucrat& b);
 
 #endif

@@ -50,9 +50,9 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 Bureaucrat::Bureaucrat(std::string name, int grade)
 {
 	if (grade > 150)
-		throw GradeTooHighException();
-	if (grade < 1)
 		throw GradeTooLowException();
+	if (grade < 1)
+		throw GradeTooHighException();
 	_grade = grade;
 	_name = name;
 }
@@ -69,14 +69,20 @@ int Bureaucrat::getGrade() const
 
 void Bureaucrat::incrementGrade()
 {
-	if (_grade == 150)
+	if (_grade == 1)
 		throw GradeTooHighException();
-	_grade++;
+	_grade--;
 }
 
 void Bureaucrat::decrementGrade()
 {
-	if (_grade == 1)
+	if (_grade == 150)
 		throw GradeTooLowException();
-	_grade--;
+	_grade++;
+}
+
+std::ostream& operator<<(std::ostream& stream, const Bureaucrat& b)
+{
+    stream << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
+    return stream;
 }
