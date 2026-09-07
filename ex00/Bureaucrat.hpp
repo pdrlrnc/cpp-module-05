@@ -41,7 +41,7 @@ class Bureaucrat
 		void incrementGrade();
 		void decrementGrade();
 	protected:
-		std::string _name;
+		const std::string _name;
 		int _grade;
 
 };

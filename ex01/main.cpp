@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int main()
 {
@@ -25,16 +26,33 @@ int main()
 	Form *f = new Form("Tax returns", 9, 4);
 	std::cout << *f << std::endl;
 
-	(*b).signForm(*f);
-	std::cout << *f << std::endl;
+	Form *g = new Form("Credit card application", 1, 1);
+	std::cout << *g << std::endl;
 
+	try {
+		(*b).signForm(*f);
+		std::cout << *f << std::endl;
+	} catch(Form::GradeTooLowException)
+	{
+	}
 
-	(*d).signForm(*f);
-	std::cout << *f << std::endl;
+	try {
+		(*d).signForm(*f);
+		std::cout << *f << std::endl;
+	} catch(Form::GradeTooLowException)
+	{
+	}
 
+	try {
+		(*c).signForm(*g);
+		std::cout << *g << std::endl;
+	} catch(Form::GradeTooLowException)
+	{
+	}
 
 
 	delete f;
+	delete g;
 	delete b;
 	delete c;
 	delete d;

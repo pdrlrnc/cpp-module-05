@@ -14,15 +14,14 @@
 
 const char* Bureaucrat::GradeTooHighException::what() const throw()
 {
-
-	return "Grade too high, it must be less than 150.";
+	return "Grade too high. Highest possible grade: 1.";
 }
 
 
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
 
-	return "Grade too low, it must be more than 1.";
+	return "Grade too low. Lowest possible grade: 150.";
 }
 
 Bureaucrat::Bureaucrat(): _name("no_name"), _grade(1)
@@ -33,28 +32,26 @@ Bureaucrat::~Bureaucrat()
 {
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other)
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name)
 {
 	*this = other;
 }
 
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
+	//since _name is const i can't reassign it. so sad :(
 	if (this != &other) {
-		_name = other._name;
 		_grade = other._grade;
 	}
 	return *this;
 }
 
-Bureaucrat::Bureaucrat(std::string name, int grade)
+Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade)
 {
 	if (grade > 150)
 		throw GradeTooLowException();
 	if (grade < 1)
 		throw GradeTooHighException();
-	_grade = grade;
-	_name = name;
 }
 
 std::string Bureaucrat::getName() const
@@ -92,10 +89,10 @@ void Bureaucrat::signForm(Form& f)
 	try {
 		f.beSigned(*this);
 		std::cout << _name << " signed " << f.getName() << "." << std::endl;
-	} catch (GradeTooLowException& e)
+	} catch (Form::GradeTooLowException& e)
 	{
 
-		std::cout << _name << " couldn't sign " << f.getName() << " because his grade ("
+		std::cout << "Couldn't sign " << f.getName() << " because " << _name << "'s grade ("
 			<< _grade << ") isn't high enough to sign the form's required grade (" 
 			<< f.getGradeRequiredToSign() << ")." << std::endl;
 	}

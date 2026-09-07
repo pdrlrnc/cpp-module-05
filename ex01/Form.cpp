@@ -13,6 +13,16 @@
 #include "Form.hpp"
 #include "Bureaucrat.hpp"
 
+const char* Form::GradeTooLowException::what() const throw()
+{
+	return "Grade too low to sign form.";
+}
+
+const char* Form::GradeTooHighException::what() const throw()
+{
+	return "Grade too high to sign form.";
+}
+
 Form::Form(): _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
 {
 }
@@ -39,9 +49,9 @@ Form& Form::operator=(const Form& other)
 Form::Form(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute): _name(name), _isSigned(false), _gradeRequiredToSign(gradeRequiredToSign), _gradeRequiredToExecute(gradeRequiredToExecute)
 {
 	if ((_gradeRequiredToSign < 1) || (_gradeRequiredToExecute < 1))
-		throw Bureaucrat::GradeTooHighException();
+		throw GradeTooHighException();
 	if ((_gradeRequiredToSign > 150) || (_gradeRequiredToExecute > 150))
-		throw Bureaucrat::GradeTooLowException();
+		throw GradeTooLowException();
 }
 
 std::string Form::getName() const
@@ -64,10 +74,11 @@ int Form::getGradeRequiredToExecute() const
 	return _gradeRequiredToExecute;
 }
 
+
 void Form::beSigned(Bureaucrat b)
 {
-	if (_gradeRequiredToExecute < b.getGrade())
-		throw Bureaucrat::GradeTooLowException();
+	if (_gradeRequiredToSign < b.getGrade())
+		throw GradeTooLowException();
 	_isSigned = true;
 }
 

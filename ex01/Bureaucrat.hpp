@@ -43,7 +43,7 @@ class Bureaucrat
 		void decrementGrade();
 		void signForm(Form& f);
 	protected:
-		std::string _name;
+		const std::string _name;
 		int _grade;
 
 };

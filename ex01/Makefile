@@ -36,7 +36,7 @@ $(NAME): $(OBJ)
 	@echo "$(NAME) built!"
 	-@ctags -R .
 
-$(OBJ_DIR)%.o: %.cpp | $(OBJ_DIR)
+$(OBJ_DIR)%.o: %.cpp Bureaucrat.hpp Form.hpp | $(OBJ_DIR)
 	@echo "Compiling $@..."
 	@$(COMPILER) $(CFLAGS) -c $< -o $@
 

@@ -14,15 +14,13 @@
 
 const char* Bureaucrat::GradeTooHighException::what() const throw()
 {
-
-	return "Grade too high, it must be less than 150.";
+	return "Grade too high. Highest possible grade: 1.";
 }
 
 
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
-
-	return "Grade too low, it must be more than 1.";
+	return "Grade too low. Lowest possible grade: 150.";
 }
 
 Bureaucrat::Bureaucrat(): _name("no_name"), _grade(1)
@@ -33,28 +31,26 @@ Bureaucrat::~Bureaucrat()
 {
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other)
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name)
 {
 	*this = other;
 }
 
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
+	//since _name is constant there is no way to reassign it. really sad :(
 	if (this != &other) {
-		_name = other._name;
 		_grade = other._grade;
 	}
 	return *this;
 }
 
-Bureaucrat::Bureaucrat(std::string name, int grade)
+Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade) 
 {
 	if (grade > 150)
 		throw GradeTooLowException();
 	if (grade < 1)
 		throw GradeTooHighException();
-	_grade = grade;
-	_name = name;
 }
 
 std::string Bureaucrat::getName() const
@@ -81,8 +77,8 @@ void Bureaucrat::decrementGrade()
 	_grade++;
 }
 
-std::ostream& operator<<(std::ostream& stream, const Bureaucrat& b)
+std::ostream&	operator<<(std::ostream& stream, const Bureaucrat& b)
 {
-    stream << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
-    return stream;
+	stream << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
+	return stream;
 }
