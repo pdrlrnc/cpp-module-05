@@ -32,7 +32,22 @@ class AForm
 				virtual const char* what() const throw();
 		};
 
+		class GradeTooLowToSignException: public AForm::GradeTooLowException {
+			public:
+				virtual const char* what() const throw();
+		};
+
+		class GradeTooLowToExecuteException: public AForm::GradeTooLowException {
+			public:
+				virtual const char* what() const throw();
+		};
+
 		class NotSignedException: public std::exception {
+			public:
+				virtual const char* what() const throw();
+		};
+
+		class AlreadySignedException: public std::exception {
 			public:
 				virtual const char* what() const throw();
 		};
@@ -43,13 +58,14 @@ class AForm
 		AForm& operator=(const AForm& other);
 
 		AForm(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute);
-		virtual std::string getName() const;
-		virtual bool getIsSigned() const;
-		virtual int getGradeRequiredToSign() const;
-		virtual int getGradeRequiredToExecute() const;
-		virtual void beSigned(Bureaucrat b);
-		virtual bool canExecute(Bureaucrat const & b) const;
-		virtual void execute(Bureaucrat const & executor) const = 0;
+		std::string getName() const;
+		bool getIsSigned() const;
+		int getGradeRequiredToSign() const;
+		int getGradeRequiredToExecute() const;
+		void beSigned(Bureaucrat b);
+		void execute(Bureaucrat const & executor) const;
+	protected:
+		virtual void executeAction() const = 0;
 	private:
 		const std::string _name;
 		bool _isSigned;

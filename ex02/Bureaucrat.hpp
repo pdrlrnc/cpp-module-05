@@ -15,6 +15,7 @@
 
 #include <string>
 #include <exception>
+#include <stdexcept>
 #include <iostream>
 #include "AForm.hpp"
 

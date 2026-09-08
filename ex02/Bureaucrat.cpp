@@ -88,17 +88,21 @@ void Bureaucrat::executeForm(AForm const & form) const
 {
 	try {
 		form.execute(*this);
-		std::cerr << _name << " executed " << form.getName() << "." << std::endl;
-	} catch (AForm::GradeTooLowException e)
+		std::cout << _name << " executed " << form.getName() << "." << std::endl;
+	} catch (const AForm::GradeTooLowToExecuteException & e)
 	{
-		std::cerr << "Couldn't execute " << form.getName() << " because " << _name << "'s grade ("
+		std::cout << "Couldn't execute " << form.getName() << " because " << _name << "'s grade ("
 			<< _grade << ") isn't high enough to execute the form's required grade (" 
 			<< form.getGradeRequiredToExecute() << ")." << std::endl;
 
 	}
 	catch (const AForm::NotSignedException & e)
 	{
-		std::cerr << "Couldn't execute " << form.getName() << " because it isn't signed." << std::endl;
+		std::cout << "Couldn't execute " << form.getName() << " because it isn't signed." << std::endl;
+	}
+	catch (const std::runtime_error & e)
+	{
+		std::cout << e.what() << std::endl; 
 	}
 }
 
@@ -107,12 +111,15 @@ void Bureaucrat::signForm(AForm& f)
 	try {
 		f.beSigned(*this);
 		std::cout << _name << " signed " << f.getName() << "." << std::endl;
-	} catch (const AForm::GradeTooLowException & e)
+	} catch (const AForm::GradeTooLowToSignException & e)
 	{
-
-		std::cerr << "Couldn't sign " << f.getName() << " because " << _name << "'s grade ("
+		std::cout << "Couldn't sign " << f.getName() << " because " << _name << "'s grade ("
 			<< _grade << ") isn't high enough to sign the form's required grade (" 
 			<< f.getGradeRequiredToSign() << ")." << std::endl;
+
+	} catch (const AForm::AlreadySignedException & e)
+	{
+		std::cout << "Couldn't sign " << f.getName() << " because it is already signed!" << std::endl;
 	}
 
 }

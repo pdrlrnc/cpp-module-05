@@ -16,6 +16,9 @@
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
 
+#include <ctime>
+#include <cstdlib>
+
 int main()
 {
 	//seed for random shenannigans, gotta do it here because it only has one-second resolution,
@@ -42,19 +45,48 @@ int main()
 	std::cout << *p << std::endl;
 
 	try {
-	(*b).signForm(*s);
-
-	(*b).executeForm(*s);
-
-
-	(*b).signForm(*r);
-	(*d).executeForm(*r);
-	(*d).executeForm(*p);
-	(*d).signForm(*p);
-	(*d).executeForm(*p);
-	} catch (AForm::GradeTooLowException *)
-	{
+		(*b).signForm(*s);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
 	}
+
+	try {
+		(*b).executeForm(*s);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
+	}
+
+	try {
+		(*b).signForm(*r);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
+	}
+
+	try {
+		(*d).executeForm(*r);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
+	}
+
+	try {
+		(*c).executeForm(*p);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
+	}
+
+	try {
+		(*d).signForm(*p);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
+	}
+
+	try {
+		(*d).executeForm(*p);
+	} catch (const std::exception & e) {
+		std::cout << e.what();
+	}
+
+
 	delete s;
 	delete p;
 	delete r;

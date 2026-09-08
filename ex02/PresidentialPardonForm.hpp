@@ -28,9 +28,9 @@ class PresidentialPardonForm : public AForm
 		PresidentialPardonForm& operator=(const PresidentialPardonForm& other);
 
 		PresidentialPardonForm(std::string target);
-		void execute(Bureaucrat const & executor) const;
 	protected:
 		const std::string _target;
+		void executeAction() const;
 };
 
 #endif

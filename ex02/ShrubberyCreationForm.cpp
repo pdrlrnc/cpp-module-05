@@ -12,7 +12,7 @@
 
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : AForm("Shrubbery Creation Form", 145, 137) 
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("Shrubbery Creation Form", 145, 137), _target("none")
 {
 }
 
@@ -34,27 +34,25 @@ ShrubberyCreationForm::~ShrubberyCreationForm()
 {
 }
 
-void ShrubberyCreationForm::execute(Bureaucrat const & executor) const
+void ShrubberyCreationForm::executeAction() const
 {
-	if (canExecute(executor))
-	{
-		std::ofstream file((_target + "_shrubbery").c_str());
+	std::ofstream file((_target + "_shrubbery").c_str());
 		
-		if (file.is_open())
-		{
-			file << "       _-_" << std::endl
-			     << "    /~~   ~~\\" << std::endl
-			     << " /~~         ~~\\" << std::endl
-			     << "{               }" << std::endl
-			     << " \\  _-     -_  /" << std::endl
-			     << "   ~  \\\\ //  ~" << std::endl
-			     << "_- -   | | _- _" << std::endl
-			     << "  _ -  | |   -_" << std::endl
-			     << "      // \\\\" << std::endl;
-		}
-		else
-			std::cerr << "Failed to open file" << std::endl;
+	if (file.is_open())
+	{
+		file 
+		     << "                     @@@         " << std::endl  
+		     << "                   @@@@@@@       " << std::endl 
+		     << "       _-_       @@@@@@@@@@@@    " << std::endl
+		     << "    /~~   ~~\\     @@@@@@@@@@     " << std::endl
+		     << " /~~         ~~\\    @@@@@@       " << std::endl
+		     << "{               }\\   | |         " << std::endl
+		     << " \\  _-     -_  /~    | |         " << std::endl
+		     << "   ~  \\\\ //  ~       | |         " << std::endl
+		     << "       | |           | |         " << std::endl
+		     << "       | |           | |         " << std::endl
+		     << "/|\\\\| // \\\\ /|||/\\|\\/| |\\\\|||//\\         " << std::endl;
 	}
-	else 
-		throw GradeTooLowException();
+		else
+			throw std::runtime_error("Error: unable to open file");
 }

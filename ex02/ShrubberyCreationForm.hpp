@@ -10,13 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef SHRUBBERRYCREATIONFORM_H
-#define SHRUBBERRYCREATIONFORM_H
+#ifndef SHRUBBERYCREATIONFORM_H
+#define SHRUBBERYCREATIONFORM_H
 
 #include "AForm.hpp"
 #include <string>
 #include <iostream>
 #include <fstream>
+#include <stdexcept>
 
 class ShrubberyCreationForm : public AForm
 {
@@ -27,9 +28,9 @@ class ShrubberyCreationForm : public AForm
 		ShrubberyCreationForm& operator=(const ShrubberyCreationForm& other);
 
 		ShrubberyCreationForm(std::string target);
-		void execute(Bureaucrat const & executor) const;
 	protected:
 		const std::string _target;
+		void executeAction() const;
 };
 
 #endif

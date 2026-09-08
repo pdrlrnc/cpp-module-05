@@ -15,17 +15,32 @@
 
 const char* AForm::GradeTooLowException::what() const throw()
 {
-	return "Grade too low to sign form.";
+	return "Grade too low. Lowest grade: 150.";
 }
 
 const char* AForm::GradeTooHighException::what() const throw()
 {
-	return "Grade too high to sign form.";
+	return "Grade too high. Highest grade: 1.";
+}
+
+const char* AForm::GradeTooLowToSignException::what() const throw()
+{
+	return "Grade too low to sign form.";
+}
+
+const char* AForm::GradeTooLowToExecuteException::what() const throw()
+{
+	return "Grade too low to execute form.";
 }
 
 const char* AForm::NotSignedException::what() const throw()
 {
 	return "Form is not signed.";
+}
+
+const char* AForm::AlreadySignedException::what() const throw()
+{
+	return "Form is already signed.";
 }
 
 AForm::AForm(): _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
@@ -61,8 +76,10 @@ AForm::AForm(std::string name, int gradeRequiredToSign, int gradeRequiredToExecu
 
 void AForm::beSigned(Bureaucrat b)
 {
+	if (_isSigned)
+		throw AlreadySignedException();
 	if (_gradeRequiredToSign < b.getGrade())
-		throw GradeTooLowException();
+		throw GradeTooLowToSignException();
 	_isSigned = true;
 }
 
@@ -88,15 +105,14 @@ int AForm::getGradeRequiredToExecute() const
 	return _gradeRequiredToExecute;
 }
 
-bool AForm::canExecute(Bureaucrat const & b) const
+void AForm::execute(Bureaucrat const & executor) const
 {
 	if (!_isSigned)
 		throw NotSignedException();
-	if (b.getGrade() > _gradeRequiredToExecute)
-		return false;
-	return true;
+	if (executor.getGrade() > _gradeRequiredToExecute)
+		throw GradeTooLowToExecuteException();
+	executeAction();
 }
-
 
 std::ostream& operator<<(std::ostream& stream, const AForm& f)
 {

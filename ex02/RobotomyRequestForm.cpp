@@ -12,11 +12,11 @@
 
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm() : AForm("Shrubbery Creation Form", 72, 45) 
+RobotomyRequestForm::RobotomyRequestForm() : AForm("Robotomy Request Form", 72, 45), _target("none")
 {
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm("Shrubbery Creation Form", 72, 45), _target(target)
+RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm("Robotomy Request Form", 72, 45), _target(target)
 {
 }
 
@@ -34,19 +34,11 @@ RobotomyRequestForm::~RobotomyRequestForm()
 {
 }
 
-void RobotomyRequestForm::execute(Bureaucrat const & executor) const
+void RobotomyRequestForm::executeAction() const
 {
-	if (canExecute(executor))
-	{
-		std::cout << "*SCREECHING ROBOT NOISES BRRRRRRRR BZZZZZZZZZZZ BVVVVVVVVVVV*" << std::endl;
-		if (std::rand() % 2 == 0) {
-			std::cout << _target << " has been successfully robotomized!" << std::endl;
-		}
-		else
-		{
-			std::cout << "Robotomy on " << _target << " failed. Try again!" << std::endl;
-		}
-	}
-	else 
-		throw GradeTooLowException();
+	std::cout << "*SCREECHING ROBOT NOISES BRRRRRRRR BZZZZZZZZZZZ BVVVVVVVVVVV*" << std::endl;
+	if (std::rand() % 2 == 0) 
+		std::cout << _target << " has been successfully robotomized!" << std::endl;
+	else
+		std::cout << "Robotomy on " << _target << " failed. Try again!" << std::endl;
 }
