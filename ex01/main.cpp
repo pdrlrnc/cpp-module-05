@@ -32,22 +32,25 @@ int main()
 	try {
 		(*b).signForm(*f);
 		std::cout << *f << std::endl;
-	} catch(Form::GradeTooLowException)
+	} catch(const Form::GradeTooLowException & e)
 	{
+		std::cout << e.what();
 	}
 
 	try {
 		(*d).signForm(*f);
 		std::cout << *f << std::endl;
-	} catch(Form::GradeTooLowException)
+	} catch(const Form::GradeTooLowException & e)
 	{
+		std::cout << e.what();
 	}
 
 	try {
 		(*c).signForm(*g);
 		std::cout << *g << std::endl;
-	} catch(Form::GradeTooLowException)
+	} catch(const Form::GradeTooLowException & e)
 	{
+		std::cout << e.what();
 	}
 
 

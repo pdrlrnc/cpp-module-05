@@ -15,12 +15,17 @@
 
 const char* Form::GradeTooLowException::what() const throw()
 {
-	return "Grade too low to sign form.";
+	return "Grade too low to sign form.\n";
 }
 
 const char* Form::GradeTooHighException::what() const throw()
 {
-	return "Grade too high to sign form.";
+	return "Grade too high to sign form.\n";
+}
+
+const char* Form::AlreadySignedException::what() const throw()
+{
+	return "Form is already signed!\n";
 }
 
 Form::Form(): _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
@@ -77,6 +82,8 @@ int Form::getGradeRequiredToExecute() const
 
 void Form::beSigned(Bureaucrat b)
 {
+	if (_isSigned)
+		throw AlreadySignedException();
 	if (_gradeRequiredToSign < b.getGrade())
 		throw GradeTooLowException();
 	_isSigned = true;
