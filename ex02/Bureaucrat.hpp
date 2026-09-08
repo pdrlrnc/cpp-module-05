@@ -31,7 +31,7 @@ class Bureaucrat
 		};
 
 		Bureaucrat();
-		~Bureaucrat();
+		~Bureaucrat(); 
 		Bureaucrat(const Bureaucrat& other);
 		Bureaucrat& operator=(const Bureaucrat& other);
 
