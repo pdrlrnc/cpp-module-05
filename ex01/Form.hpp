@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 16:24:06 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/06/13 16:24:07 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:27:46 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,12 @@ class Form
 		Form(const Form& other);
 		Form& operator=(const Form& other);
 
-		Form(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute);
+		Form(const std::string& name, int gradeRequiredToSign, int gradeRequiredToExecute);
 		std::string getName() const;
 		bool getIsSigned() const;
 		int getGradeRequiredToSign() const;
 		int getGradeRequiredToExecute() const;
-		void beSigned(Bureaucrat b);
+		void beSigned(Bureaucrat& b);
 	private:
 		const std::string _name;
 		bool _isSigned;

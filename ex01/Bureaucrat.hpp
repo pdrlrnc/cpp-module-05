@@ -36,13 +36,13 @@ class Bureaucrat
 		Bureaucrat& operator=(const Bureaucrat& other);
 
 
-		Bureaucrat(std::string name, int grade);
+		Bureaucrat(const std::string& name, int grade);
 		std::string getName() const;
 		int getGrade() const;
 		void incrementGrade();
 		void decrementGrade();
 		void signForm(Form& f);
-	protected:
+	private:
 		const std::string _name;
 		int _grade;
 

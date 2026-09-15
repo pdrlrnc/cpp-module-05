@@ -62,7 +62,7 @@ class AForm
 		bool getIsSigned() const;
 		int getGradeRequiredToSign() const;
 		int getGradeRequiredToExecute() const;
-		void beSigned(Bureaucrat b);
+		void beSigned(const Bureaucrat& b);
 		void execute(Bureaucrat const & executor) const;
 	protected:
 		virtual void executeAction() const = 0;

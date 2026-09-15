@@ -32,9 +32,8 @@ Bureaucrat::~Bureaucrat()
 {
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name)
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name), _grade(other._grade)
 {
-	*this = other;
 }
 
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
@@ -46,7 +45,7 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 	return *this;
 }
 
-Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade)
+Bureaucrat::Bureaucrat(const std::string& name, int grade) : _name(name), _grade(grade)
 {
 	if (grade > 150)
 		throw GradeTooLowException();
@@ -113,13 +112,13 @@ void Bureaucrat::signForm(AForm& f) const
 		std::cout << _name << " signed " << f.getName() << "." << std::endl;
 	} catch (const AForm::GradeTooLowToSignException & e)
 	{
-		std::cout << "Couldn't sign " << f.getName() << " because " << _name << "'s grade ("
-			<< _grade << ") isn't high enough to sign the form's required grade (" 
+		std::cout << _name << " couldn't sign " << f.getName() << " because " << _name << "'s grade ("
+			<< _grade << ") isn't high enough to sign the form's required grade ("
 			<< f.getGradeRequiredToSign() << ")." << std::endl;
 
 	} catch (const AForm::AlreadySignedException & e)
 	{
-		std::cout << "Couldn't sign " << f.getName() << " because it is already signed!" << std::endl;
+		std::cout << _name << " couldn't sign " << f.getName() << " because it is already signed." << std::endl;
 	}
 
 }

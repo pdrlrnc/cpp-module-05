@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 14:28:37 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/06/13 14:28:38 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:24:15 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,8 @@ Bureaucrat::~Bureaucrat()
 {
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name)
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name), _grade(other._grade)
 {
-	*this = other;
 }
 
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
@@ -46,7 +45,7 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 	return *this;
 }
 
-Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade)
+Bureaucrat::Bureaucrat(const std::string& name, int grade) : _name(name), _grade(grade)
 {
 	if (grade > 150)
 		throw GradeTooLowException();
@@ -92,8 +91,12 @@ void Bureaucrat::signForm(Form& f)
 	} catch (Form::GradeTooLowException& e)
 	{
 
-		std::cout << "Couldn't sign " << f.getName() << " because " << _name << "'s grade ("
+		std::cout << _name << " couldn't sign " << f.getName() << " because " << _name << "'s grade ("
 			<< _grade << ") isn't high enough to sign the form's required grade (" 
 			<< f.getGradeRequiredToSign() << ")." << std::endl;
+	}
+	catch (Form::AlreadySignedException& e)
+	{
+		std::cout << _name << " couldn't sign " << f.getName() << " because it is already signed." << std::endl; 
 	}
 }

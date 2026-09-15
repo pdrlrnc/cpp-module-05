@@ -74,7 +74,7 @@ AForm::AForm(std::string name, int gradeRequiredToSign, int gradeRequiredToExecu
 		throw GradeTooLowException();
 }
 
-void AForm::beSigned(Bureaucrat b)
+void AForm::beSigned(const Bureaucrat& b)
 {
 	if (_isSigned)
 		throw AlreadySignedException();

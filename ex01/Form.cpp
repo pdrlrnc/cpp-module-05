@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 16:34:08 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/06/13 16:34:09 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:27:56 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,17 @@
 
 const char* Form::GradeTooLowException::what() const throw()
 {
-	return "Grade too low to sign form.\n";
+	return "Grade too low to sign form.";
 }
 
 const char* Form::GradeTooHighException::what() const throw()
 {
-	return "Grade too high to sign form.\n";
+	return "Grade too high to sign form.";
 }
 
 const char* Form::AlreadySignedException::what() const throw()
 {
-	return "Form is already signed!\n";
+	return "Form is already signed!";
 }
 
 Form::Form(): _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
@@ -51,7 +51,7 @@ Form& Form::operator=(const Form& other)
     return *this;
 }
 
-Form::Form(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute): _name(name), _isSigned(false), _gradeRequiredToSign(gradeRequiredToSign), _gradeRequiredToExecute(gradeRequiredToExecute)
+Form::Form(const std::string& name, int gradeRequiredToSign, int gradeRequiredToExecute): _name(name), _isSigned(false), _gradeRequiredToSign(gradeRequiredToSign), _gradeRequiredToExecute(gradeRequiredToExecute)
 {
 	if ((_gradeRequiredToSign < 1) || (_gradeRequiredToExecute < 1))
 		throw GradeTooHighException();
@@ -80,11 +80,12 @@ int Form::getGradeRequiredToExecute() const
 }
 
 
-void Form::beSigned(Bureaucrat b)
+void Form::beSigned(Bureaucrat& b)
 {
 	if (_isSigned)
 		throw AlreadySignedException();
 	if (_gradeRequiredToSign < b.getGrade())
+
 		throw GradeTooLowException();
 	_isSigned = true;
 }

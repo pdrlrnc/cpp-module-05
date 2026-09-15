@@ -34,7 +34,7 @@ int main()
 		std::cout << *f << std::endl;
 	} catch(const Form::GradeTooLowException & e)
 	{
-		std::cout << e.what();
+		std::cout << e.what() << std::endl;
 	}
 
 	try {
@@ -42,7 +42,7 @@ int main()
 		std::cout << *f << std::endl;
 	} catch(const Form::GradeTooLowException & e)
 	{
-		std::cout << e.what();
+		std::cout << e.what() << std::endl;
 	}
 
 	try {
@@ -50,7 +50,7 @@ int main()
 		std::cout << *g << std::endl;
 	} catch(const Form::GradeTooLowException & e)
 	{
-		std::cout << e.what();
+		std::cout << e.what() << std::endl;
 	}
 
 
