@@ -17,7 +17,6 @@
 #include <string>
 #include <iostream>
 #include <cstdlib>
-#include <ctime>
 
 class RobotomyRequestForm : public AForm
 {
@@ -29,7 +28,6 @@ class RobotomyRequestForm : public AForm
 
 		RobotomyRequestForm(std::string target);
 	protected:
-		const std::string _target;
 		void executeAction() const;
 };
 

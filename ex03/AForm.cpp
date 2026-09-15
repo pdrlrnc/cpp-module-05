@@ -43,7 +43,7 @@ const char* AForm::AlreadySignedException::what() const throw()
 	return "Form is already signed.";
 }
 
-AForm::AForm(): _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
+AForm::AForm(): _target("none"), _name("no_name"), _isSigned(false), _gradeRequiredToSign(1), _gradeRequiredToExecute(1)
 {
 }
 
@@ -52,7 +52,8 @@ AForm::~AForm()
 }
 
 AForm::AForm(const AForm& other)
-    : _name(other.getName()),
+    : _target(other._target),
+      _name(other.getName()),
       _isSigned(other.getIsSigned()),
       _gradeRequiredToSign(other.getGradeRequiredToSign()),
       _gradeRequiredToExecute(other.getGradeRequiredToExecute())
@@ -66,7 +67,7 @@ AForm& AForm::operator=(const AForm& other)
     return *this;
 }
 
-AForm::AForm(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute): _name(name), _isSigned(false), _gradeRequiredToSign(gradeRequiredToSign), _gradeRequiredToExecute(gradeRequiredToExecute)
+AForm::AForm(const std::string& name, int gradeRequiredToSign, int gradeRequiredToExecute, const std::string& target): _target(target), _name(name), _isSigned(false), _gradeRequiredToSign(gradeRequiredToSign), _gradeRequiredToExecute(gradeRequiredToExecute)
 {
 	if ((_gradeRequiredToSign < 1) || (_gradeRequiredToExecute < 1))
 		throw GradeTooHighException();

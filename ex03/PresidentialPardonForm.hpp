@@ -16,8 +16,6 @@
 #include "AForm.hpp"
 #include <string>
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
 
 class PresidentialPardonForm : public AForm
 {
@@ -29,7 +27,6 @@ class PresidentialPardonForm : public AForm
 
 		PresidentialPardonForm(std::string target);
 	protected:
-		const std::string _target;
 		void executeAction() const;
 };
 

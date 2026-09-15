@@ -50,7 +50,7 @@ fclean: clean
 	@echo "Removing executable..."
 	@$(RM) $(NAME)
 	@$(RM) tags
-	@$(RM) tree_shrubbery
+	@$(RM) *_shrubbery
 
 re: fclean all
 

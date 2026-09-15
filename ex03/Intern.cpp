@@ -4,9 +4,9 @@
 #include "ShrubberyCreationForm.hpp"
 
 std::string Intern::_forms[3] = {
-	"Presidential pardon",
-	"Robotomy request",
-	"Shrubbery creation"
+	"presidential pardon",
+	"robotomy request",
+	"shrubbery creation"
 };
 
 Intern::Intern() {}
@@ -64,4 +64,11 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
 const char* Intern::UnknownFormException::what() const throw()
 {
 	return "the form doesn't exist.";
+}
+
+std::ostream& operator<<(std::ostream& stream, const Intern& i)
+{
+	(void)i;
+	stream << "This is just an intern. Nothing remarkable about it.....";
+	return stream;
 }

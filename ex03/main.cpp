@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 12:58:58 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/09/15 10:50:25 by pdrlrnc          ###   ########.fr       */
+/*   Updated: 2026/09/15 12:19:57 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,15 @@ int main()
 	AForm* presidential;
 	AForm* cleaning;
 
-	robotic = whoCares.makeForm("Robotomy request", "Basil");
-	shrubbery = whoCares.makeForm("Shrubbery creation", "Bruno");
-	presidential = whoCares.makeForm("Presidential pardon", "Bronson");
+	std::cout << whoCares << std::endl;
+
+	robotic = whoCares.makeForm("robotomy request", "Basil");
+	shrubbery = whoCares.makeForm("shrubbery creation", "Bruno");
+	presidential = whoCares.makeForm("presidential pardon", "Bronson");
 	bronson->signForm(*presidential);
 	presidential->execute(*bronson);
 
-	cleaning = whoCares.makeForm("Cleaning contract", "Baron");
+	cleaning = whoCares.makeForm("cleaning contract", "Baron");
 	if (cleaning != NULL)
 		delete cleaning;
 

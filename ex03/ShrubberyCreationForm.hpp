@@ -29,7 +29,6 @@ class ShrubberyCreationForm : public AForm
 
 		ShrubberyCreationForm(std::string target);
 	protected:
-		const std::string _target;
 		void executeAction() const;
 };
 
