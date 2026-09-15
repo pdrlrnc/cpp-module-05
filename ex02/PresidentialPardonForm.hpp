@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 17:53:04 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/09/07 17:53:05 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 12:08:57 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@
 #include "AForm.hpp"
 #include <string>
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
 
 class PresidentialPardonForm : public AForm
 {
@@ -29,7 +27,6 @@ class PresidentialPardonForm : public AForm
 
 		PresidentialPardonForm(std::string target);
 	protected:
-		const std::string _target;
 		void executeAction() const;
 };
 

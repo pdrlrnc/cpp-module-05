@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 17:36:33 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/09/07 17:36:33 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 12:11:17 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 #include <string>
 #include <iostream>
 #include <cstdlib>
-#include <ctime>
 
 class RobotomyRequestForm : public AForm
 {
@@ -29,7 +28,6 @@ class RobotomyRequestForm : public AForm
 
 		RobotomyRequestForm(std::string target);
 	protected:
-		const std::string _target;
 		void executeAction() const;
 };
 

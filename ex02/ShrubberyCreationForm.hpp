@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:46:01 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/09/07 14:46:02 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:47:06 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ class ShrubberyCreationForm : public AForm
 
 		ShrubberyCreationForm(std::string target);
 	protected:
-		const std::string _target;
 		void executeAction() const;
 };
 

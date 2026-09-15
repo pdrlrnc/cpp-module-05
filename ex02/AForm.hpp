@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:07:15 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/09/07 15:07:15 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:48:18 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ class AForm
 		AForm(const AForm& other);
 		AForm& operator=(const AForm& other);
 
-		AForm(std::string name, int gradeRequiredToSign, int gradeRequiredToExecute);
+		AForm(const std::string& name, int gradeRequiredToSign, int gradeRequiredToExecute, const std::string& target);
 		std::string getName() const;
 		bool getIsSigned() const;
 		int getGradeRequiredToSign() const;
@@ -66,6 +66,7 @@ class AForm
 		void execute(Bureaucrat const & executor) const;
 	protected:
 		virtual void executeAction() const = 0;
+		const std::string _target;
 	private:
 		const std::string _name;
 		bool _isSigned;

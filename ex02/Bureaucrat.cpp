@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 14:28:37 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/06/13 14:28:38 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:47:56 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,18 +90,18 @@ void Bureaucrat::executeForm(AForm const & form) const
 		std::cout << _name << " executed " << form.getName() << "." << std::endl;
 	} catch (const AForm::GradeTooLowToExecuteException & e)
 	{
-		std::cout << "Couldn't execute " << form.getName() << " because " << _name << "'s grade ("
+		std::cout << _name << " couldn't execute " << form.getName() << " because " << _name << "'s grade ("
 			<< _grade << ") isn't high enough to execute the form's required grade (" 
 			<< form.getGradeRequiredToExecute() << ")." << std::endl;
 
 	}
 	catch (const AForm::NotSignedException & e)
 	{
-		std::cout << "Couldn't execute " << form.getName() << " because it isn't signed." << std::endl;
+		std::cout << _name << " couldn't execute " << form.getName() << " because it isn't signed." << std::endl;
 	}
 	catch (const std::runtime_error & e)
 	{
-		std::cout << e.what() << std::endl; 
+		std::cout << _name << " couldn't execute " << form.getName() << " because " << e.what() << std::endl; 
 	}
 }
 

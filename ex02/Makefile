@@ -6,7 +6,7 @@
 #    By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/12 13:00:56 by pedde-so          #+#    #+#              #
-#    Updated: 2026/03/12 13:01:00 by pedde-so         ###   ########.fr        #
+#    Updated: 2026/09/15 12:09:43 by pdrlrnc          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,7 +50,7 @@ fclean: clean
 	@echo "Removing executable..."
 	@$(RM) $(NAME)
 	@$(RM) tags
-	@$(RM) tree_shrubbery
+	@$(RM) *_shrubbery
 
 re: fclean all
 
