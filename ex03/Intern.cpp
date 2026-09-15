@@ -1,0 +1,67 @@
+#include "Intern.hpp"
+#include "PresidentialPardonForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+
+std::string Intern::_forms[3] = {
+	"Presidential pardon",
+	"Robotomy request",
+	"Shrubbery creation"
+};
+
+Intern::Intern() {}
+
+Intern::~Intern() {}
+
+//nothing to copy, Interns have no attributes because they are stinky Interns
+Intern::Intern(const Intern& other)
+{
+	(void)other;
+}
+Intern& Intern::operator=(const Intern& other)
+{
+	(void)other;
+	return *this;
+}
+
+AForm* Intern::makeForm(const std::string& name, const std::string& target)
+{
+	try
+	{
+		AForm* result;
+		int i = 0;
+		while (i < 3)
+		{
+			if (name == _forms[i])
+				break;
+			i++;
+		}
+
+		switch (i)
+		{
+			case 0:
+				result = new PresidentialPardonForm(target);
+				break ;
+			case 1:
+				result =new RobotomyRequestForm(target);
+				break ;
+			case 2:
+				result =new ShrubberyCreationForm(target);
+				break ;
+			default:
+				throw UnknownFormException();
+		}
+		std::cout << "Intern creates " << name << std::endl;
+		return result;
+
+	} catch (Intern::UnknownFormException& e)
+	{
+		std::cout << "Intern doens't know how to create " << name << " because " << e.what() << ". What a pitiful existance..." << std::endl;
+		return NULL;
+	}
+}
+
+const char* Intern::UnknownFormException::what() const throw()
+{
+	return "the form doesn't exist.";
+}
