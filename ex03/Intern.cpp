@@ -24,39 +24,40 @@ Intern& Intern::operator=(const Intern& other)
 	return *this;
 }
 
+AForm* Intern::createForm(const std::string& name, const std::string& target) const
+{
+	int i = 0;
+	while (i < 3)
+	{
+		if (name == _forms[i])
+			break;
+		i++;
+	}
+
+	switch (i)
+	{
+		case 0:
+			return new PresidentialPardonForm(target);
+		case 1:
+			return new RobotomyRequestForm(target);
+		case 2:
+			return new ShrubberyCreationForm(target);
+		default:
+			throw UnknownFormException();
+	}
+}
+
 AForm* Intern::makeForm(const std::string& name, const std::string& target)
 {
 	try
 	{
-		AForm* result;
-		int i = 0;
-		while (i < 3)
-		{
-			if (name == _forms[i])
-				break;
-			i++;
-		}
-
-		switch (i)
-		{
-			case 0:
-				result = new PresidentialPardonForm(target);
-				break ;
-			case 1:
-				result =new RobotomyRequestForm(target);
-				break ;
-			case 2:
-				result =new ShrubberyCreationForm(target);
-				break ;
-			default:
-				throw UnknownFormException();
-		}
+		AForm* result = createForm(name, target);
 		std::cout << "Intern creates " << name << std::endl;
 		return result;
-
-	} catch (Intern::UnknownFormException& e)
+	}
+	catch (const UnknownFormException& e)
 	{
-		std::cout << "Intern doens't know how to create " << name << " because " << e.what() << ". What a pitiful existance..." << std::endl;
+		std::cout << "Intern doesn't know how to create " << name << " because " << e.what() << ". What a pitiful existence..." << std::endl;
 		return NULL;
 	}
 }

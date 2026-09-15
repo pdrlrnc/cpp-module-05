@@ -23,6 +23,7 @@ class Intern
 		AForm* makeForm(const std::string& name, const std::string& target);
 	private:
 		static std::string _forms[3];
+		AForm* createForm(const std::string& name, const std::string& target) const;
 
 };
 std::ostream& operator<<(std::ostream& os, const Intern& b);
