@@ -6,7 +6,7 @@
 /*   By: pedde-so <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 14:13:57 by pedde-so          #+#    #+#             */
-/*   Updated: 2026/06/13 14:13:58 by pedde-so         ###   ########.fr       */
+/*   Updated: 2026/09/15 11:15:13 by pdrlrnc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,12 @@ class Bureaucrat
 		Bureaucrat& operator=(const Bureaucrat& other);
 
 
-		Bureaucrat(std::string name, int grade);
+		Bureaucrat(const std::string& name, int grade);
 		std::string getName() const;
 		int getGrade() const;
 		void incrementGrade();
 		void decrementGrade();
-	protected:
+	private:
 		const std::string _name;
 		int _grade;
 
